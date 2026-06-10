@@ -362,6 +362,7 @@ namespace WindowsForms
             MinimizeBox = false;
             Name = "Form1";
             Text = "Калькулятор";
+            KeyDown += Form1_KeyDown;
             pnlDisplay.ResumeLayout(false);
             tlpButtonsPanel.ResumeLayout(false);
             ResumeLayout(false);

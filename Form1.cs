@@ -11,19 +11,33 @@ namespace WindowsForms
         public Form1()
         {
             InitializeComponent();
+            this.KeyPreview = true;
         }
 
         private void NumberBtn_Click(object sender, EventArgs e)
         {
             string buttonText = ((Button)sender).Text;
+            AddNumberToDisplay(buttonText);
+        }
 
+        private void AddNumberToDisplay(string number)
+        {
             if (isOperationSelected)
             {
                 lblDisplay.Text = string.Empty;
                 isOperationSelected = false;
             }
 
-            lblDisplay.Text += buttonText;
+            lblDisplay.Text += number;
+        }
+
+        private void Form1_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode >= Keys.D0 && e.KeyCode <= Keys.D9)
+            {
+                string number = ((int)e.KeyCode - (int)Keys.D0).ToString();
+                AddNumberToDisplay(number);
+            }
         }
 
         private void AddBtn_Click(object sender, EventArgs e)
