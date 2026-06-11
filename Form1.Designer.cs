@@ -156,6 +156,7 @@ namespace WindowsForms
             btnClearEntry.TabIndex = 0;
             btnClearEntry.Text = "CE";
             btnClearEntry.UseVisualStyleBackColor = true;
+            btnClearEntry.Click += ClearEntryBtn_Click;
             // 
             // btnBackspace
             // 

@@ -53,6 +53,19 @@ namespace WindowsForms
             }
         }
 
+        private void ClearEntryBtn_Click(object sender, EventArgs e)
+        {
+            using (ConfirmClearForm confirm = new ConfirmClearForm())
+            {
+                DialogResult result = confirm.ShowDialog(this);
+
+                if (result == DialogResult.Yes)
+                {
+                    lblDisplay.Text = string.Empty;
+                }
+            }
+        }
+
         private void NumberBtn_Click(object sender, EventArgs e)
         {
             string buttonText = ((Button)sender).Text;
