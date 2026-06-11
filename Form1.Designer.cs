@@ -20,6 +20,9 @@ namespace WindowsForms
         {
             pnlDisplay = new Panel();
             lblDisplay = new Label();
+            pnlPowerState = new Panel();
+            radioOn = new RadioButton();
+            radioOff = new RadioButton();
             tlpButtonsPanel = new TableLayoutPanel();
             btnClearEntry = new Button();
             btnBackspace = new Button();
@@ -41,6 +44,7 @@ namespace WindowsForms
             btnDecimal = new Button();
             btnEquals = new Button();
             pnlDisplay.SuspendLayout();
+            pnlPowerState.SuspendLayout();
             tlpButtonsPanel.SuspendLayout();
             SuspendLayout();
             // 
@@ -66,6 +70,41 @@ namespace WindowsForms
             lblDisplay.TabIndex = 0;
             lblDisplay.Text = "0";
             lblDisplay.TextAlign = ContentAlignment.MiddleRight;
+            lblDisplay.TextChanged += LblDisplay_TextChanged;
+            //
+            // pnlPowerState
+            //
+            pnlPowerState.Controls.Add(radioOff);
+            pnlPowerState.Controls.Add(radioOn);
+            pnlPowerState.Dock = DockStyle.Top;
+            pnlPowerState.Location = new Point(0, 80);
+            pnlPowerState.Name = "pnlPowerState";
+            pnlPowerState.Size = new Size(420, 42);
+            pnlPowerState.TabIndex = 1;
+            //
+            // radioOn
+            //
+            radioOn.AutoSize = true;
+            radioOn.Checked = true;
+            radioOn.Location = new Point(138, 11);
+            radioOn.Name = "radioOn";
+            radioOn.Size = new Size(43, 19);
+            radioOn.TabIndex = 0;
+            radioOn.TabStop = true;
+            radioOn.Text = "ON";
+            radioOn.UseVisualStyleBackColor = true;
+            radioOn.CheckedChanged += PowerState_CheckedChanged;
+            //
+            // radioOff
+            //
+            radioOff.AutoSize = true;
+            radioOff.Location = new Point(239, 11);
+            radioOff.Name = "radioOff";
+            radioOff.Size = new Size(46, 19);
+            radioOff.TabIndex = 1;
+            radioOff.Text = "OFF";
+            radioOff.UseVisualStyleBackColor = true;
+            radioOff.CheckedChanged += PowerState_CheckedChanged;
             // 
             // tlpButtonsPanel
             // 
@@ -94,7 +133,7 @@ namespace WindowsForms
             tlpButtonsPanel.Controls.Add(btnDecimal, 1, 4);
             tlpButtonsPanel.Controls.Add(btnEquals, 2, 4);
             tlpButtonsPanel.Dock = DockStyle.Fill;
-            tlpButtonsPanel.Location = new Point(0, 80);
+            tlpButtonsPanel.Location = new Point(0, 122);
             tlpButtonsPanel.Name = "tlpButtonsPanel";
             tlpButtonsPanel.RowCount = 5;
             tlpButtonsPanel.RowStyles.Add(new RowStyle(SizeType.Percent, 20F));
@@ -103,7 +142,7 @@ namespace WindowsForms
             tlpButtonsPanel.RowStyles.Add(new RowStyle(SizeType.Percent, 20F));
             tlpButtonsPanel.RowStyles.Add(new RowStyle(SizeType.Percent, 20F));
             tlpButtonsPanel.Size = new Size(420, 440);
-            tlpButtonsPanel.TabIndex = 1;
+            tlpButtonsPanel.TabIndex = 2;
             // 
             // btnClearEntry
             // 
@@ -355,15 +394,19 @@ namespace WindowsForms
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(420, 520);
+            ClientSize = new Size(420, 562);
             Controls.Add(tlpButtonsPanel);
+            Controls.Add(pnlPowerState);
             Controls.Add(pnlDisplay);
+            KeyPreview = true;
             MaximizeBox = false;
             MinimizeBox = false;
             Name = "Form1";
             Text = "Калькулятор";
             KeyDown += Form1_KeyDown;
             pnlDisplay.ResumeLayout(false);
+            pnlPowerState.ResumeLayout(false);
+            pnlPowerState.PerformLayout();
             tlpButtonsPanel.ResumeLayout(false);
             ResumeLayout(false);
         }
@@ -372,6 +415,9 @@ namespace WindowsForms
 
         private Panel pnlDisplay;
         private Label lblDisplay;
+        private Panel pnlPowerState;
+        private RadioButton radioOn;
+        private RadioButton radioOff;
         private TableLayoutPanel tlpButtonsPanel;
         private Button btnClearEntry;
         private Button btnBackspace;
